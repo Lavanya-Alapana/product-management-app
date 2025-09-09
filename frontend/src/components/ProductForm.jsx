@@ -25,13 +25,13 @@ const ProductForm = ({ onAdd, onUpdate, selectedProduct, onCancel }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     // Validation
     if (!product.name?.trim()) {
       setError("Product name is required");
       return;
     }
-    
+
     if (!product.price || product.price <= 0) {
       setError("Please enter a valid price greater than 0");
       return;
@@ -74,14 +74,10 @@ const ProductForm = ({ onAdd, onUpdate, selectedProduct, onCancel }) => {
   return (
     <div className="form-container">
       <h2 className="form-title">
-        {isEditing ? " Edit Product" : "➕ Add New Product"}
+        {isEditing ? "✏️ Edit Product" : "➕ Add New Product"}
       </h2>
-      
-      {error && (
-        <div className="error-message">
-           {error}
-        </div>
-      )}
+
+      {error && <div className="error-message">{error}</div>}
 
       <form onSubmit={handleSubmit}>
         <div className="form-grid">
@@ -126,7 +122,7 @@ const ProductForm = ({ onAdd, onUpdate, selectedProduct, onCancel }) => {
             />
           </div>
 
-          <div className="form-group" style={{ gridColumn: '1 / -1' }}>
+          <div className="form-group" style={{ gridColumn: "1 / -1" }}>
             <label className="form-label">Description</label>
             <textarea
               name="description"
@@ -140,13 +136,7 @@ const ProductForm = ({ onAdd, onUpdate, selectedProduct, onCancel }) => {
           </div>
         </div>
 
-        <div style={{ 
-          display: 'flex', 
-          gap: '1rem', 
-          justifyContent: 'flex-end',
-          marginTop: '1.5rem',
-          flexWrap: 'wrap'
-        }}>
+        <div className="form-actions">
           {isEditing && (
             <button
               type="button"
@@ -154,24 +144,22 @@ const ProductForm = ({ onAdd, onUpdate, selectedProduct, onCancel }) => {
               onClick={handleCancel}
               disabled={isSubmitting}
             >
-               Cancel
+              Cancel
             </button>
           )}
-          
+
           <button
             type="submit"
-            className={`btn ${isEditing ? 'btn-primary' : 'btn-success'}`}
+            className={`btn ${isEditing ? "btn-primary" : "btn-success"}`}
             disabled={isSubmitting}
           >
             {isSubmitting ? (
               <>
                 <span className="loading-spinner"></span>
-                {isEditing ? 'Updating...' : 'Adding...'}
+                {isEditing ? "Updating..." : "Adding..."}
               </>
             ) : (
-              <>
-                {isEditing ? ' Update Product' : '➕ Add Product'}
-              </>
+              <>{isEditing ? "✏️ Update Product" : "➕ Add Product"}</>
             )}
           </button>
         </div>
