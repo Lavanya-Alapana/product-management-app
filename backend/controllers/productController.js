@@ -16,17 +16,9 @@ const addProduct = asyncHandler(async (req, res) => {
 });
 
 const getProduct = asyncHandler(async (req, res) => {
-  const result = await productService.listProducts(req.query);
-  if (result.products.length === 0) {
-    return successResponse(res, 200, "No products found", {
-      products: [],
-      pagination: result.pagination,
-    });
-  }
-  return successResponse(res, 200, "Products fetched successfully", {
-    products: result.products,
-    pagination: result.pagination,
-  });
+  const products = await productService.listProducts(req.query);
+  const message = products.length === 0 ? "No products found" : "Products fetched successfully";
+  return successResponse(res, 200, message, { products });
 });
 
 const deleteProduct = asyncHandler(async (req, res) => {

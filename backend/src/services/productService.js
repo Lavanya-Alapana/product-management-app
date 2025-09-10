@@ -7,14 +7,7 @@ async function createProduct(payload) {
 }
 
 async function listProducts(query = {}) {
-  const {
-    page = 1,
-    limit = 10,
-    search = "",
-    category = "",
-    sortBy = "createdAt",
-    sortOrder = "desc",
-  } = query;
+  const { search = "", category = "" } = query;
 
   const filter = {};
   if (search) {
@@ -24,29 +17,8 @@ async function listProducts(query = {}) {
     filter.category = { $regex: category, $options: "i" };
   }
 
-  const sort = {};
-  sort[sortBy] = sortOrder === "asc" ? 1 : -1;
-
-  const skip = (page - 1) * limit;
-
-  const products = await Product.find(filter)
-    .sort(sort)
-    .skip(skip)
-    .limit(parseInt(limit));
-
-  const total = await Product.countDocuments(filter);
-
-  return {
-    products,
-    pagination: {
-      currentPage: parseInt(page),
-      totalPages: Math.ceil(total / limit),
-      totalItems: total,
-      itemsPerPage: parseInt(limit),
-      hasNextPage: page < Math.ceil(total / limit),
-      hasPrevPage: page > 1,
-    },
-  };
+  const products = await Product.find(filter).sort({ createdAt: -1 });
+  return products;
 }
 
 async function deleteProductById(id) {
